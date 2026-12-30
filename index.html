@@ -15,6 +15,8 @@
             --text-secondary: #aaa;
             --accent: #6c63ff;
             --border: #333;
+            --badge-bg: rgba(108, 99, 255, 0.15);
+            --badge-color: #a5a0ff;
         }
 
         [data-theme="light"] {
@@ -24,6 +26,8 @@
             --text-secondary: #666666;
             --accent: #4f46e5;
             --border: #ddd;
+            --badge-bg: #e0e7ff;
+            --badge-color: #3730a3;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,224 +37,244 @@
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
-            transition: 0.3s;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         a { color: var(--accent); text-decoration: none; transition: 0.3s; }
-        a:hover { opacity: 0.8; }
+        a:hover { opacity: 0.85; }
 
         .section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.3rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
 
         /* NAVBAR */
         .navbar {
             display: flex; justify-content: space-between; align-items: center;
             padding: 1rem 5%; background-color: var(--bg-secondary);
-            position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
-        .navbar .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
-        .navbar nav { display: flex; align-items: center; }
-        .navbar nav a { color: var(--text-primary); margin-left: 15px; font-weight: 500; font-size: 0.9rem; }
-        
+        .navbar .logo { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: bold; color: var(--accent); }
+        .navbar .logo img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+        .navbar nav { display: flex; align-items: center; gap: 15px; }
+        .navbar nav a { color: var(--text-primary); font-weight: 500; font-size: 0.92rem; }
+        .navbar nav a:hover { color: var(--accent); }
+
         .theme-btn {
             background: none; border: 2px solid var(--accent); color: var(--text-primary);
-            padding: 5px 10px; border-radius: 20px; cursor: pointer; margin-left: 15px;
-            font-size: 1rem; transition: 0.3s;
+            padding: 5px 12px; border-radius: 20px; cursor: pointer;
+            font-size: 0.9rem; transition: 0.3s;
         }
+        .theme-btn:hover { background: var(--accent); color: #fff; }
 
         /* HERO SECTION */
         .hero { min-height: 85vh; display: flex; align-items: center; gap: 50px; padding-top: 50px; flex-wrap: wrap-reverse; }
-        .hero .content { flex: 1; }
+        .hero .content { flex: 1; min-width: 300px; }
         .hero .section-tag { color: var(--accent); font-weight: bold; letter-spacing: 2px; margin-bottom: 10px; display: block; }
-        .hero h1 { font-size: 3rem; margin-bottom: 10px; line-height: 1.2; }
-        .hero h2 { font-size: 1.5rem; color: var(--text-secondary); margin-bottom: 20px; font-weight: 400; }
-        .hero .bio { margin-bottom: 30px; font-size: 1.1rem; max-width: 600px; color: var(--text-secondary); }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 10px; line-height: 1.2; }
+        .hero h2 { font-size: 1.4rem; color: var(--text-secondary); margin-bottom: 20px; font-weight: 400; }
+        .hero .bio { margin-bottom: 30px; font-size: 1.05rem; max-width: 600px; color: var(--text-secondary); }
 
         /* PROFILE IMAGE SLIDER */
         .profile-card {
-            width: 350px; height: 350px; border-radius: 50%;
+            width: 340px; height: 340px; border-radius: 50%;
             background: linear-gradient(135deg, var(--accent), #00d2ff);
-            padding: 5px; box-shadow: 0 0 40px rgba(108, 99, 255, 0.5);
+            padding: 5px; box-shadow: 0 0 40px rgba(108, 99, 255, 0.45);
             flex-shrink: 0; margin: 0 auto; overflow: hidden;
             position: relative;
         }
-        .profile-card img { 
-            width: 100%; height: 100%; object-fit: cover; 
-            border-radius: 50%; border: 4px solid var(--bg-primary); 
-            transition: opacity 0.5s ease-in-out;
+        .profile-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            border-radius: 50%; border: 4px solid var(--bg-primary);
+            transition: opacity 0.4s ease-in-out;
         }
 
         /* BUTTONS */
-        .btn { padding: 12px 30px; border-radius: 5px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; margin-right: 15px; cursor: pointer; border: none; }
+        .cta-group { display: flex; flex-wrap: wrap; gap: 15px; }
+        .btn {
+            padding: 12px 26px; border-radius: 6px; font-weight: bold;
+            display: inline-flex; align-items: center; gap: 8px;
+            cursor: pointer; border: none; font-size: 0.95rem; transition: 0.3s;
+        }
         .btn.primary { background-color: var(--accent); color: white; }
         .btn.secondary { border: 2px solid var(--accent); color: var(--text-primary); background: transparent; }
         .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3); }
 
         /* RESUME & PROJECTS */
-        .resume-box { background: var(--bg-secondary); padding: 30px; border-radius: 10px; margin-bottom: 30px; border-left: 4px solid var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .resume-box h3 { color: var(--text-primary); font-size: 1.4rem; margin-bottom: 5px; }
-        .resume-box h4 { color: var(--accent); font-size: 1rem; margin-bottom: 15px; }
+        .resume-box {
+            background: var(--bg-secondary); padding: 30px; border-radius: 10px;
+            margin-bottom: 25px; border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .resume-box h3 { color: var(--text-primary); font-size: 1.35rem; margin-bottom: 5px; }
+        .resume-box h4 { color: var(--accent); font-size: 1rem; margin-bottom: 12px; }
         .resume-box ul { margin-left: 20px; color: var(--text-secondary); }
         .resume-box li { margin-bottom: 8px; }
 
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        
-        .project-card { background-color: var(--bg-secondary); border-radius: 10px; overflow: hidden; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .project-card:hover { transform: scale(1.02); }
-        .project-card img { width: 100%; height: 180px; object-fit: cover; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+        .project-card {
+            background-color: var(--bg-secondary); border-radius: 10px;
+            overflow: hidden; transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+        .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .project-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
         .project-info { padding: 20px; }
         .project-info h3 { color: var(--text-primary); margin-bottom: 10px; }
-        .project-info p { color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem; }
-        .project-btn { width: 100%; justify-content: center; background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 10px; border-radius: 5px; display: block; text-align: center; margin-top: 10px; }
+        .project-info p { color: var(--text-secondary); margin-bottom: 15px; font-size: 0.92rem; }
+        .project-btn {
+            width: 100%; justify-content: center; background: transparent;
+            border: 1px solid var(--accent); color: var(--accent);
+            padding: 10px; border-radius: 6px; display: block;
+            text-align: center; font-weight: 600;
+        }
         .project-btn:hover { background: var(--accent); color: white; }
 
-        /* AWARDS SECTION CSS */
-        .award-container { display: flex; flex-wrap: wrap; gap: 30px; background: var(--bg-secondary); padding: 30px; border-radius: 10px; border-left: 4px solid #FFD700; box-shadow: 0 4px 10px rgba(0,0,0,0.1); align-items: center; }
+        /* AWARDS SECTION */
+        .award-container {
+            display: flex; flex-wrap: wrap; gap: 30px;
+            background: var(--bg-secondary); padding: 30px;
+            border-radius: 10px; border-left: 4px solid #FFD700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); align-items: center;
+        }
         .award-img { flex: 1; min-width: 250px; text-align: center; }
-        .award-img img { width: 100%; max-width: 350px; border-radius: 10px; border: 2px solid var(--border); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .award-text { flex: 2; min-width: 300px; }
-        .award-text h3 { font-size: 1.8rem; color: #FFD700; margin-bottom: 5px; }
-        .award-text blockquote { font-style: italic; color: var(--text-secondary); border-left: 3px solid var(--accent); padding-left: 15px; margin: 20px 0; font-size: 1.1rem; line-height: 1.8; }
+        .award-img img { width: 100%; max-width: 340px; border-radius: 10px; border: 2px solid var(--border); }
+        .award-text { flex: 2; min-width: 280px; }
+        .award-text h3 { font-size: 1.7rem; color: #FFD700; margin-bottom: 5px; }
+        .award-text blockquote {
+            font-style: italic; color: var(--text-secondary);
+            border-left: 3px solid var(--accent); padding-left: 15px;
+            margin: 20px 0; font-size: 1.05rem; line-height: 1.7;
+        }
 
-        /* CERTIFICATES SLIDER CSS */
-        .cert-container { overflow: hidden; width: 100%; background: var(--bg-secondary); padding: 30px 0; border-radius: 10px; white-space: nowrap; }
-        .cert-track { display: inline-flex; gap: 20px; padding: 0 20px; animation: scrollCerts 20s linear infinite; }
-        .cert-track:hover { animation-play-state: paused; cursor: pointer; }
-        .cert-card { width: 280px; flex-shrink: 0; background: var(--bg-primary); padding: 15px; border-radius: 8px; border: 1px solid var(--border); text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .cert-card:hover { transform: translateY(-5px); }
-        .cert-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px; margin-bottom: 15px; }
-        .cert-card h4 { color: var(--text-primary); white-space: normal; }
+        /* CERTIFICATES SLIDER */
+        .cert-container { overflow: hidden; width: 100%; background: var(--bg-secondary); padding: 30px 0; border-radius: 10px; }
+        .cert-track { display: inline-flex; gap: 20px; padding: 0 20px; animation: scrollCerts 25s linear infinite; }
+        .cert-track:hover { animation-play-state: paused; }
+        .cert-slide-card {
+            width: 280px; flex-shrink: 0; background: var(--bg-primary);
+            padding: 15px; border-radius: 8px; border: 1px solid var(--border);
+            text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .cert-slide-card:hover { transform: translateY(-5px); }
+        .cert-slide-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 5px; margin-bottom: 12px; display: block; }
+        .cert-slide-card h4 { color: var(--text-primary); font-size: 0.95rem; white-space: normal; }
         @keyframes scrollCerts { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        .mentor-card { text-align: center; padding: 25px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary); }
-        .mentor-card h3 { color: var(--text-primary); margin-top: 10px; }
+        /* VERIFIED SIIT CREDENTIAL CARD (THEME-AWARE) */
+        .verified-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .verified-cert-card {
+            max-width: 380px;
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .verified-cert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(108, 99, 255, 0.25);
+            border-color: var(--accent);
+        }
+        .verified-cert-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .verified-cert-content { padding: 20px; }
+        .cert-badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-color);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .verified-cert-content h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--text-primary); }
+        .cert-issuer { margin: 0 0 4px; font-size: 0.92rem; color: var(--text-secondary); font-weight: 500; }
+        .cert-date { margin: 0 0 16px; font-size: 0.85rem; color: var(--text-secondary); opacity: 0.85; }
+        .verify-btn {
+            display: inline-block; width: 100%; text-align: center;
+            background: var(--accent); color: #ffffff;
+            text-decoration: none; padding: 11px 16px;
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .verify-btn:hover { opacity: 0.9; transform: translateY(-1px); color: #ffffff; }
 
-        footer { text-align: center; padding: 20px; margin-top: 50px; background: var(--bg-secondary); color: var(--text-secondary); }
+        /* MENTORS */
+        .mentor-card {
+            text-align: center; padding: 25px;
+            border: 1px solid var(--border); border-radius: 10px;
+            background: var(--bg-secondary);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        .mentor-card h3 { color: var(--text-primary); margin-bottom: 5px; }
+        .mentor-card p { color: var(--text-secondary); font-size: 0.92rem; }
+
+        /* CONTACT & SOCIALS */
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+            background: var(--bg-secondary); padding: 40px; border-radius: 10px;
+        }
+        .contact-info p { margin-bottom: 10px; color: var(--text-secondary); }
+        .contact-info i { color: var(--accent); width: 22px; }
+        form input, form textarea {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            background: var(--bg-primary); border: 1px solid var(--border);
+            color: var(--text-primary); border-radius: 6px; font-family: inherit;
+        }
+        form input:focus, form textarea:focus { outline: none; border-color: var(--accent); }
+
+        .social-icons { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .social-icons a {
+            font-size: 1.3rem; color: var(--text-primary);
+            width: 44px; height: 44px; border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .social-icons a:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-3px); }
+
+        footer { text-align: center; padding: 25px; margin-top: 50px; background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.92rem; }
 
         @media (max-width: 900px) {
             .hero { text-align: center; justify-content: center; }
-            .hero .content { max-width: 100%; }
-            .navbar { flex-direction: column; gap: 10px; }
+            .cta-group { justify-content: center; }
+            .profile-card { width: 270px; height: 270px; }
+            .contact-grid { grid-template-columns: 1fr; padding: 25px; }
+            .navbar { flex-direction: column; gap: 12px; }
             .navbar nav { flex-wrap: wrap; justify-content: center; }
             .award-container { flex-direction: column; text-align: center; }
             .award-text blockquote { text-align: left; }
         }
-    
-    
-        /* CONTACT & SOCIALS */
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--bg-secondary); padding: 40px; border-radius: 10px; }
-        form input, form textarea { width: 100%; padding: 12px; margin-bottom: 15px; background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); border-radius: 5px; }
-        
-        .social-icons { margin-top: 20px; display: flex; gap: 15px; }
-        .social-icons a { 
-            font-size: 1.5rem; color: var(--text-primary); 
-            width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center; transition: 0.3s;
-        }
-        .social-icons a:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-3px); }
-
-        footer { text-align: center; padding: 20px; margin-top: 50px; background: var(--bg-secondary); color: var(--text-secondary); }
-
-        @media (max-width: 900px) {
-            .hero { text-align: center; justify-content: center; }
-            .hero .content { max-width: 100%; }
-            .contact-grid { grid-template-columns: 1fr; }
-            .navbar { flex-direction: column; gap: 15px; }
-            .navbar nav { flex-wrap: wrap; justify-content: center; }
-        }
-    
-
-
-
-
-
-  .cert-card {
-  max-width: 360px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  font-family: system-ui, -apple-system, sans-serif;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.cert-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-.cert-image img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.cert-content {
-  padding: 18px;
-}
-
-.cert-badge {
-  display: inline-block;
-  background: #e0f2fe;
-  color: #0369a1;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-}
-
-.cert-content h3 {
-  margin: 0 0 6px;
-  font-size: 18px;
-  color: #0f172a;
-}
-
-.cert-issuer {
-  margin: 0 0 4px;
-  font-size: 14px;
-  color: #334155;
-  font-weight: 500;
-}
-
-.cert-date {
-  margin: 0 0 16px;
-  font-size: 13px;
-  color: #64748b;
-}
-
-.verify-btn {
-  display: inline-block;
-  width: 100%;
-  text-align: center;
-  box-sizing: border-box;
-  background: #0f172a;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.2s ease;
-}
-
-.verify-btn:hover {
-  background: #0284c7;
-}
-    
-    
     </style>
 </head>
 <body>
 
     <header class="navbar">
-   
-        
-        <div class="logo" style="display: flex; align-items: center; gap: 10px;">
-    <img src="1234.jpg" alt="G-H TECH WORKSPACE Logo" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover;">
-    <span>G-H TECH</span>
-</div>
+        <div class="logo">
+            <img src="1234.jpg" alt="G-H TECH WORKSPACE Logo">
+            <span>G-H TECH</span>
+        </div>
 
         <nav>
             <a href="#home">Home</a>
@@ -258,6 +282,7 @@
             <a href="#awards">Awards</a>
             <a href="#certificates">Certificates</a>
             <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
             <button id="theme-toggle" class="theme-btn">☀️ Light</button>
         </nav>
     </header>
@@ -267,33 +292,22 @@
             <div class="content">
                 <span class="section-tag">CEO PORTFOLIO</span>
                 <h1>Hi, I'm <span style="color: var(--accent);">Abdulrahman Salisu Galadima</span></h1>
-                
-                <!-- ASALIN RUBUTUNKA BA TARE DA AUTO WRITING BA -->
-                <h2>Software Engineer & CEO, G-H TECH WORKSPACE</h2>
+                <h2>Software Engineer &amp; CEO, G-H TECH WORKSPACE</h2>
                 
                 <p class="bio">
                     Welcome to <b>G-H TECH WORKSPACE</b>. I build modern digital solutions and lead innovations in Northern Nigeria. My passion is transforming ideas into reality through clean code, scalable architecture, and intuitive design.
                 </p>
                 
                 <div class="cta-group">
-    <a href="#projects" class="btn primary">
-        View Projects
-    </a>
-
-    <a href="./Abdulrahman_Salisu_Galadima_CV_v3.pdf"
-       download="Abdulrahman_Salisu_Galadima_CV_v3.pdf"
-       class="btn secondary">
-        <i class="fas fa-download"></i> Download CV
-    </a>
+                    <a href="#projects" class="btn primary">View Projects</a>
+                    <a href="./Abdulrahman_Salisu_Galadima_CV_v3.pdf" download="Abdulrahman_Salisu_Galadima_CV_v3.pdf" class="btn secondary">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
                 </div>
             </div>
             
             <div class="profile-card">
-                <img id="profile-slider" src="123.jpg" alt="Abdulrahman Profile Slider">
-                <img id="profile-slider" src="1234.jpg" alt="Abdulrahman Profile Slider">
-                
-                
-                
+                <img id="profile-slider" src="123.jpg" alt="Abdulrahman Salisu Galadima Profile">
             </div>
         </section>
 
@@ -302,14 +316,14 @@
             
             <div class="resume-box">
                 <h3>PROFESSIONAL STATEMENT</h3>
-                <p style="font-style: italic; border-left: 3px solid var(--accent); padding-left: 15px; margin-bottom: 20px; color: var(--text-secondary);">
-                    "I am not just an aspiring student; I am an industry-ready software engineer driven to add immediate value to any academic institution I join. Drawing inspiration and practical mentorship from African tech pioneers like <strong>Engr. Aliyu Aminu (Founder, Gistoneer)</strong> and <strong>Engr. Aminu Bakori (Co-Founder & CEO, Sudo Africa)</strong>, I bring a real-world, problem-solving mindset to the classroom. Any university that grants me admission is investing in a dedicated innovator who is fully committed to elevating the institution's global reputation through groundbreaking technological projects."
+                <p style="font-style: italic; border-left: 3px solid var(--accent); padding-left: 15px; margin-top: 10px; color: var(--text-secondary);">
+                    "I am not just an aspiring student; I am an industry-ready software engineer driven to add immediate value to any academic institution I join. Drawing inspiration and practical mentorship from African tech pioneers like <strong>Engr. Aliyu Aminu (Founder, Gistoneer)</strong> and <strong>Engr. Aminu Bakori (Co-Founder &amp; CEO, Sudo Africa)</strong>, I bring a real-world, problem-solving mindset to the classroom. Any university that grants me admission is investing in a dedicated innovator who is fully committed to elevating the institution's global reputation through groundbreaking technological projects."
                 </p>
             </div>
 
             <div class="grid-container">
                 <div class="resume-box">
-                    <h3>INDEPENDENT TECH EDUCATION & SKILL DEVELOPMENT | Present</h3>
+                    <h3>INDEPENDENT TECH EDUCATION &amp; SKILL DEVELOPMENT | Present</h3>
                     <h4>Self-Taught Software Engineer</h4>
                     <ul>
                         <li>Focus on Full-Stack Web Development, DevSecOps, and Digital Systems.</li>
@@ -321,18 +335,15 @@
                     <h3>CodeAlpha Internship | 2025</h3>
                     <h4>Full-Stack Development Intern (December Batch)</h4>
                     <ul>
-                        <li>Completed tasks: Music Player, Neon Calculator, Portfolio.</li>
+                        <li>Completed tasks: Music Player, Neon Calculator, and Personal Portfolio.</li>
                         <li>Gained practical experience in agile remote work environments.</li>
                     </ul>
                 </div>
             </div>
 
-            
-                <div class="resume-box" style="position: relative;">
-    <img src="1234.jpg" alt="G-H Tech Logo" style="position: absolute; top: 20px; right: 20px; width: 65px; height: 65px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 10px rgba(108, 99, 255, 0.5); object-fit: cover;">
-    <h3 style="padding-right: 70px;">CEO & Founder | G-H TECH WORKSPACE</h3>
-
-                
+            <div class="resume-box">
+                <img src="1234.jpg" alt="G-H Tech Logo" style="position: absolute; top: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 10px rgba(108, 99, 255, 0.4); object-fit: cover;">
+                <h3 style="padding-right: 75px;">CEO &amp; Founder | G-H TECH WORKSPACE</h3>
                 <h4>(Formerly G-H TECH) | 2024 – Present</h4>
                 <ul>
                     <li>Leading a team to develop robust software solutions and digital branding.</li>
@@ -344,7 +355,7 @@
         </section>
 
         <section id="awards" class="section">
-            <h2 class="section-title">Honors & Awards</h2>
+            <h2 class="section-title">Honors &amp; Awards</h2>
             <div class="award-container">
                 <div class="award-img">
                     <img src="award-image.jpg" alt="Gistoneer Certificate of Excellence">
@@ -364,44 +375,58 @@
             <h2 class="section-title">Professional Certificates</h2>
             <div class="cert-container">
                 <div class="cert-track">
-                    <div class="cert-card">
-                        <img src="cert1.jpg" alt="Cisco Networking">
+                    <div class="cert-slide-card">
+                        <img src="cert1.jpg" alt="English for IT 1 - Cisco">
                         <h4>English for IT 1 — Cisco Networking Academy</h4>
                     </div>
-                    <div class="cert-card">
-                        <img src="cert2.jpg" alt="Cisco Networking Academy">
+                    <div class="cert-slide-card">
+                        <img src="cert2.jpg" alt="Cybersecurity Defense Analyst - Cisco">
                         <h4>Cybersecurity Defense Analyst Career Path — Cisco Networking Academy</h4>
                     </div>
-                    <div class="cert-card">
-                        <img src="cert3.jpg" alt="SIT Diploma">
-                        <h4>Diploma in Information Technology — SIT</h4>
+                    <div class="cert-slide-card">
+                        <img src="cert3.jpg" alt="SIIT Diploma">
+                        <h4>Information Technology Fundamentals — SIIT</h4>
                     </div>
-                    <div class="cert-card">
-                        <img src="cert4.jpg" alt="CodeAlpah">
-                        <h4>Full-Stack Development Intent- CodeAlpah</h4>
+                    <div class="cert-slide-card">
+                        <img src="cert4.jpg" alt="CodeAlpha Internship">
+                        <h4>Full-Stack Development Intern — CodeAlpha</h4>
                     </div>
-                    
-                    
-                    <div class="cert-card">
-                        <img src="cert1.jpg" alt="Cisco Networking">
+
+                    <!-- Duplicate track for seamless loop -->
+                    <div class="cert-slide-card">
+                        <img src="cert1.jpg" alt="English for IT 1 - Cisco">
                         <h4>English for IT 1 — Cisco Networking Academy</h4>
                     </div>
-                    <div class="cert-card">
-                        <img src="cert2.jpg" alt="Cisco Networking Academy">
+                    <div class="cert-slide-card">
+                        <img src="cert2.jpg" alt="Cybersecurity Defense Analyst - Cisco">
                         <h4>Cybersecurity Defense Analyst Career Path — Cisco Networking Academy</h4>
                     </div>
-                    <div class="cert-card">
-                        <img src="cert3.jpg" alt="SIT Diploma">
-                        <h4>Diploma in Information Technology — SIT</h4>
+                    <div class="cert-slide-card">
+                        <img src="cert3.jpg" alt="SIIT Diploma">
+                        <h4>Information Technology Fundamentals — SIIT</h4>
                     </div>
-                    
-                    <div class="cert-card">
-                        <img src="cert4.jpg" alt="CodeAlpah">
-                        <h4>Full-Stack Development - CodeAlpah</h4>
+                    <div class="cert-slide-card">
+                        <img src="cert4.jpg" alt="CodeAlpha Internship">
+                        <h4>Full-Stack Development Intern — CodeAlpha</h4>
                     </div>
-                    
-                    
-                    
+                </div>
+            </div>
+
+            <!-- VERIFIED SIIT CREDENTIAL CARD -->
+            <div class="verified-wrapper">
+                <div class="verified-cert-card">
+                    <div class="verified-cert-image">
+                        <img src="ST753276-linfthcz (1).png" alt="SIIT Information Technology Fundamentals Certificate - Abdulrahman Salisu Galadima">
+                    </div>
+                    <div class="verified-cert-content">
+                        <span class="cert-badge"><i class="fas fa-check-circle"></i> Verified Credential</span>
+                        <h3>Information Technology Fundamentals</h3>
+                        <p class="cert-issuer">Scholars International Institute of Technology (SIIT)</p>
+                        <p class="cert-date">Class of November 2026 &bull; #siitalumni2026</p>
+                        <a href="https://siit.co/success/M5W9DHFskutF" target="_blank" rel="noopener noreferrer" class="verify-btn">
+                            Verify Certificate &rarr;
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -410,36 +435,36 @@
             <h2 class="section-title">Featured Projects</h2>
             <div class="grid-container">
                 <div class="project-card">
-                    <img src="100.jpg" alt="DICIS Project">
+                    <img src="100.jpg" alt="Digital Indigene Certificate System">
                     <div class="project-info">
                         <h3>Digital Indigene Certificate System</h3>
                         <p>A secure portal for Zaria Local Government to issue and verify indigene certificates instantly via QR codes.</p>
-                        <a href="https://zariaindegine.page.gd" class="project-btn">View Architecture</a>
+                        <a href="https://zariaindegine.page.gd" target="_blank" rel="noopener noreferrer" class="project-btn">View Architecture</a>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <img src="voting.jpg" alt="Voting">
+                    <img src="voting.jpg" alt="SUG Election Portal">
                     <div class="project-info">
                         <h3>SUG Election Portal</h3>
-                        <p>Online voting for SUG ELECTION PORTAL. A secure system for student elections.</p>
-                        <a href="https://abdulrahman-s-galadima.github.io/Olline-voting-for-SUG-ELECTION-/" target="_blank" class="project-btn">View Live Project</a>
+                        <p>Online voting portal for Student Union Government elections ensuring secure and transparent voting.</p>
+                        <a href="https://abdulrahman-s-galadima.github.io/Olline-voting-for-SUG-ELECTION-/" target="_blank" rel="noopener noreferrer" class="project-btn">View Live Project</a>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Music Player">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="CodeAlpha Music Player">
                     <div class="project-info">
                         <h3>CodeAlpha Music Player</h3>
-                        <p>A dynamic music player with play, pause, and navigation controls.</p>
-                        <a href="https://abdulrahman-s-galadima.github.io/CodeAlpha_Music_Player/" target="_blank" class="project-btn">View Live Project</a>
+                        <p>A dynamic web-based music player with play, pause, and custom navigation controls.</p>
+                        <a href="https://abdulrahman-s-galadima.github.io/CodeAlpha_Music_Player/" target="_blank" rel="noopener noreferrer" class="project-btn">View Live Project</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="mentors" class="section">
-            <h2 class="section-title">Acknowledgements</h2>
+            <h2 class="section-title">Acknowledgements &amp; Badges</h2>
             <div class="grid-container">
                 <div class="mentor-card">
                     <h3>Aminu Bakori</h3>
@@ -447,7 +472,7 @@
                 </div>
                 <div class="mentor-card">
                     <h3>Mustafa Aliyu</h3>
-                    <p>Teacher & Mentor</p>
+                    <p>Teacher &amp; Mentor</p>
                 </div>
                 <div class="mentor-card">
                     <h3>Mubarak Kasim</h3>
@@ -458,74 +483,51 @@
                     <p>CEO Gistoneer</p>
                 </div>
                 <div class="mentor-card">
-                    <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="11272afc-10a6-484f-978b-c15a26708388" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+                    <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="11272afc-10a6-484f-978b-c15a26708388" data-share-badge-host="https://www.credly.com"></div>
                 </div>
                 <div class="mentor-card">
-                    <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="bb5b677c-6221-49b0-9721-12b2fc5af264" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+                    <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="bb5b677c-6221-49b0-9721-12b2fc5af264" data-share-badge-host="https://www.credly.com"></div>
                 </div>
             </div>
-      
-        
-  <div class="cert-card">
-  <div class="cert-image">
-    <img src="ST753276-linfthcz (1).png" alt="SIIT Information Technology Fundamentals Certificate - Abdulrahman Salisu Galadima">
-  </div>
-  <div class="cert-content">
-    <span class="cert-badge">Verified Credential</span>
-    <h3>Information Technology Fundamentals</h3>
-    <p class="cert-issuer">Scholars International Institute of Technology (SIIT)</p>
-    <p class="cert-date">Class of November 2026 &bull; #siitalumni2026</p>
-    <a href="https://siit.co/success/M5W9DHFskutF" target="_blank" rel="noopener noreferrer" class="verify-btn">
-      Verify Certificate &rarr;
-    </a>
-  </div>
-  </div>
-    
-        
         </section>
 
-        
-        
         <section id="contact" class="section">
             <h2 class="section-title">Contact Me</h2>
             <div class="contact-grid">
-                <div>
+                <div class="contact-info">
                     <h3 style="color: var(--accent); margin-bottom: 20px;">Let's Work Together</h3>
                     <p><i class="fas fa-map-marker-alt"></i> Zaria, Kaduna State, Nigeria</p>
                     <p><i class="fas fa-envelope"></i> abdulrahmansgaladima404@gmail.com</p>
                     <p><i class="fas fa-phone"></i> +234 906 708 7865</p>
                     <p><i class="fas fa-phone"></i> +234 903 205 7863</p>
                     
-                    
                     <div class="social-icons">
-                        <a href="https://www.facebook.com/profile.php?id=61569961392210" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.linkedin.com/in/abdulrahman-s-galadima-aa0ba2396" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/Abdulrahman-S-Galadima" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://wa.me/message/ENGZFSL47NIKG1" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                      <a href="mailto:abdulrahmansgaladima404@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61569961392210" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.linkedin.com/in/abdulrahman-s-galadima-aa0ba2396" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/Abdulrahman-S-Galadima" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://wa.me/message/ENGZFSL47NIKG1" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:abdulrahmansgaladima404@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
                     </div>
-
-
                 </div>
-                <form>
-                    <input type="text" placeholder="Your Name">
-                    <input type="email" placeholder="Your Email">
-                    <textarea rows="5" placeholder="Your Message"></textarea>
+                <form onsubmit="event.preventDefault(); alert('Thank you for your message! Please reach out via email or WhatsApp for the fastest response.');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
                     <button type="submit" class="btn primary">Send Message</button>
                 </form>
             </div>
         </section>
-        
-        
-        
     </main>
 
     <footer>
-        <p>&copy; 2026 NexGen Developers Africa. All Rights Reserved.</p>
+        <p>&copy; 2026 NexGen Developers Africa &amp; G-H TECH WORKSPACE. All Rights Reserved.</p>
     </footer>
 
+    <!-- Credly Embed Script (loaded once cleanly) -->
+    <script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
+
     <script>
-        // 1. THEME TOGGLE LOGIC (GYARA DON KADA YA MAQALE)
+        // 1. THEME TOGGLE LOGIC
         const toggleBtn = document.getElementById('theme-toggle');
         const body = document.body;
 
@@ -539,22 +541,21 @@
             }
         });
 
-        // 2. IMAGE SLIDER LOGIC
-        const myImages = ["123.jpg", "1234.jpg", "12345.jpg"]; 
+        // 2. SMOOTH PROFILE IMAGE SLIDER LOGIC
+        const myImages = ["123.jpg", "1234.jpg", "12345.jpg"];
         let currentImageIndex = 0;
         const profileImgElement = document.getElementById('profile-slider');
 
-        setInterval(() => {
-            if(profileImgElement) {
-                profileImgElement.style.opacity = 1; 
+        if (profileImgElement) {
+            setInterval(() => {
+                profileImgElement.style.opacity = 0;
                 setTimeout(() => {
                     currentImageIndex = (currentImageIndex + 1) % myImages.length;
                     profileImgElement.src = myImages[currentImageIndex];
-                    profileImgElement.style.opacity = 1; 
-                }, 500);
-            }
-        }, 3000);
-
+                    profileImgElement.style.opacity = 1;
+                }, 400);
+            }, 3500);
+        }
     </script>
 
 </body>
